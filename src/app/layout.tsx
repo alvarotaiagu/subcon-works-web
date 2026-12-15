@@ -10,6 +10,7 @@ import { Footer } from "@/components/layout/Footer";
 import { AvisoCookies } from "@/components/layout/AvisoCookies";
 import { Mando } from "@/components/layout/Mando";
 import { clasesBoton } from "@/components/ui/Boton";
+import { INDEXABLE, SITIO } from "@/lib/indexable";
 import { scriptCabeza } from "@/lib/scriptCabeza";
 
 // ─── Letras (spec 002 §3.2) ────────────────────────────────────────────────────
@@ -74,22 +75,22 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-// Ninguna web de la casa se indexa mientras no haya nada vendido: meta robots
-// noindex en todas las páginas, y robots.ts bloqueando el rastreo entero.
+// undertactics.com se indexa (D-039). La copia de GitHub Pages (CI) sigue en noindex
+// y bloqueada en robots.ts para no duplicar contenido. Cada página interior fija el
+// suyo: /privacidad y /estudio siguen noindex hasta tener sus datos reales.
 export const metadata: Metadata = {
-  metadataBase: new URL("https://alvarotaiagu.github.io/subcon-works-web/"),
+  metadataBase: new URL(INDEXABLE ? SITIO : "https://alvarotaiagu.github.io/subcon-works-web/"),
+  alternates: { canonical: "./" },
   title: `${site.nombre} — IA, automatización y software a medida para pymes`,
   description: site.descripcion,
-  robots: {
-    index: false,
-    follow: false,
-    nocache: true,
-    googleBot: {
-      index: false,
-      follow: false,
-      noimageindex: true,
-    },
-  },
+  robots: INDEXABLE
+    ? { index: true, follow: true }
+    : {
+        index: false,
+        follow: false,
+        nocache: true,
+        googleBot: { index: false, follow: false, noimageindex: true },
+      },
   openGraph: {
     title: site.nombre,
     description: site.descripcion,

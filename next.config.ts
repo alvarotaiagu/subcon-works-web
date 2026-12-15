@@ -22,6 +22,9 @@ const nextConfig: NextConfig = {
   assetPrefix: isGithubActions ? `/${repoName}/` : "",
   env: {
     NEXT_PUBLIC_BASE_PATH: isGithubActions ? `/${repoName}` : "",
+    // La web de undertactics.com (build local, subida a IONOS) se indexa; la copia de
+    // GitHub Pages (CI) sigue en noindex para no duplicar contenido (D-039).
+    NEXT_PUBLIC_INDEXABLE: isGithubActions ? "" : "1",
   },
 };
 

@@ -3,12 +3,13 @@ import { CabeceraInterior, nitidezInterior } from "@/components/ui/CabeceraInter
 import { FormularioAuditoria } from "@/components/auditoria/FormularioAuditoria";
 import { TOTAL_PREGUNTAS } from "@/content/auditoria";
 import { site } from "@/content/site";
+import { robotsIndexable } from "@/lib/indexable";
 
 export const metadata: Metadata = {
   title: `Auditoría gratuita — ${site.nombre}`,
   description:
     "Cuéntanos cómo trabajáis en diez minutos y te devolvemos un informe con las horas que se van cada semana, lo que cuestan y qué se arregla primero.",
-  robots: { index: false, follow: false },
+  robots: robotsIndexable,
 };
 
 export default function AuditoriaPage() {

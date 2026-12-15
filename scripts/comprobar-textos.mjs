@@ -166,7 +166,7 @@ const DUENOS = {
     "src/content/estudio.ts",
     "src/content/auditoria.ts",
     "src/app/auditoria/page.tsx",
-    "src/app/estudio/page.tsx",
+    "src/app/_estudio/page.tsx",
     "src/app/privacidad/page.tsx",
     "src/app/not-found.tsx",
     "src/components/layout/*",

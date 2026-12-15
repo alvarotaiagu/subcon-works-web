@@ -360,7 +360,8 @@ body:has([data-hero]) {
   line-height: 1.2;
   text-transform: uppercase;
 }
-.tarjeta-corte-origen[data-tipo="encargo"] {
+.tarjeta-corte-origen[data-tipo="encargo"],
+.tarjeta-corte-origen[data-tipo="propio"] {
   color: var(--superficie);
 }
 

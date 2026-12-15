@@ -5,7 +5,8 @@ import { Servicios } from "@/components/sections/Servicios";
 import { Soluciones } from "@/components/consultora/Soluciones";
 import { Proceso } from "@/components/sections/Proceso";
 import { Proyectos } from "@/components/consultora/Proyectos";
-import { QuienEstudio } from "@/components/consultora/QuienEstudio";
+// Oculta hasta tener las fotos reales (2026-11-18): ver la nota de `cortePortada`.
+// import { QuienEstudio } from "@/components/consultora/QuienEstudio";
 import { Faq } from "@/components/consultora/Faq";
 import { Contacto } from "@/components/consultora/Contacto";
 import { AnclaPortada } from "@/components/layout/AnclaPortada";
@@ -37,7 +38,7 @@ export default function Home() {
       <Soluciones />
       <Proceso />
       <Proyectos />
-      <QuienEstudio />
+      {/* <QuienEstudio /> */}
       <Faq />
       <Contacto />
       {/* El conducto principal (§3.10, T14): solo en la portada. */}

@@ -1,0 +1,9 @@
+# Nada de esta carpeta se sirve por la web: la contraseña del buzón (config.php),
+# PHPMailer y los contadores del límite de envíos solo los lee enviar.php.
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>

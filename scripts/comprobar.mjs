@@ -53,7 +53,7 @@ const CORTE = [
 /** §3.12: interiores y su cota. La 404 se pide con una ruta que no existe. */
 const INTERIORES = [
   { ruta: "herramientas/", cota: "0 · Herramientas" },
-  { ruta: "estudio/", cota: "−3 · Estudio" },
+  { ruta: "aviso-legal/", cota: "Fondo · Aviso legal" },
   { ruta: "auditoria/", cota: "Fondo · Auditoría" },
   { ruta: "sectores/", cota: "−4 · Sectores" },
   { ruta: "privacidad/", cota: "Fondo · Privacidad" },
@@ -678,22 +678,22 @@ const comprobaciones = [
       // 2. Segunda carga en la misma pestaña: no sale.
       await p1.reload({ waitUntil: "load" });
       assert.ok(!(await h.gancho(p1)).cortinaVista, "segunda carga de la sesión: sale otra vez");
-      // 3. En /estudio/: no sale, y entrar por una interior no marca la sesión.
-      const p2 = await h.abrir("estudio/", { cortina: true });
-      assert.ok(!(await h.gancho(p2)).cortinaVista, "/estudio/: sale");
+      // 3. En /herramientas/: no sale, y entrar por una interior no marca la sesión.
+      const p2 = await h.abrir("herramientas/", { cortina: true });
+      assert.ok(!(await h.gancho(p2)).cortinaVista, "/herramientas/: sale");
       await p2.goto(h.url(""), { waitUntil: "domcontentloaded" });
-      assert.ok((await h.gancho(p2)).cortinaVista, "portada tras entrar por /estudio/: no sale (la interior marcó la sesión)");
+      assert.ok((await h.gancho(p2)).cortinaVista, "portada tras entrar por /herramientas/: no sale (la interior marcó la sesión)");
       // 4. Con movimiento reducido: no sale.
       const p3 = await h.abrir("", { cortina: true, reducedMotion: "reduce" });
       assert.ok(!(await h.gancho(p3)).cortinaVista, "con movimiento reducido: sale");
-      // 5. De /estudio/ a la portada pulsando el logo (sin recargar): no sale.
-      const p4 = await h.abrir("estudio/", { cortina: true });
+      // 5. De /herramientas/ a la portada pulsando el logo (sin recargar): no sale.
+      const p4 = await h.abrir("herramientas/", { cortina: true });
       await p4.evaluate(() => (window.__mismoDocumento = true));
       await p4.click('header a[aria-label="Undertactics, inicio"]');
       await p4.waitForURL((u) => u.pathname === `${h.base}/`, { timeout: 8000 });
       await p4.waitForTimeout(800);
       assert.ok(await p4.evaluate(() => window.__mismoDocumento === true), "el logo recargó la página");
-      assert.ok(!(await h.cortinaPuesta(p4)), "de /estudio/ a la portada con el logo: sale");
+      assert.ok(!(await h.cortinaPuesta(p4)), "de /herramientas/ a la portada con el logo: sale");
     },
   },
   {
@@ -703,7 +703,7 @@ const comprobaciones = [
     async fn(h) {
       const casos = [
         { nombre: "segunda carga", ruta: "", o: { cortina: false } },
-        { nombre: "/estudio/", ruta: "estudio/", o: { cortina: true } },
+        { nombre: "/herramientas/", ruta: "herramientas/", o: { cortina: true } },
         { nombre: "movimiento reducido", ruta: "", o: { cortina: true, reducedMotion: "reduce" } },
       ];
       for (const ancho of [390, 1440]) {
@@ -715,7 +715,7 @@ const comprobaciones = [
           assert.ok(!g.fotogramaConCortina, `${ancho} px, ${c.nombre}: algún fotograma pintó la cortina`);
         }
         // Del logo a la portada, sin recargar.
-        const p = await h.abrir("estudio/", { ancho, cortina: true });
+        const p = await h.abrir("herramientas/", { ancho, cortina: true });
         await p.evaluate(() => {
           window.__conCortina = false;
           const fin = performance.now() + 2500;
@@ -733,7 +733,7 @@ const comprobaciones = [
         // En móvil el logo está en la cabecera igual; el menú no hace falta.
         await p.click('header a[aria-label="Undertactics, inicio"]');
         await p.waitForTimeout(2600);
-        assert.ok(!(await p.evaluate(() => window.__conCortina)), `${ancho} px, logo desde /estudio/: algún fotograma pintó la cortina`);
+        assert.ok(!(await p.evaluate(() => window.__conCortina)), `${ancho} px, logo desde /herramientas/: algún fotograma pintó la cortina`);
       }
     },
   },
@@ -1398,13 +1398,6 @@ const comprobaciones = [
           return ultima ? ultima.textContent.includes("Empezar la auditoría") : false;
         });
         assert.ok(ultimo, `${ancho} px: /sectores/alojamientos-rurales/ no acaba en el Fondo`);
-        // /estudio/ → «/#equipo» llega a la sección.
-        const estudio = await h.abrir("estudio/", { ancho });
-        await estudio.locator('main a[href$="/#equipo"]').first().click();
-        await estudio.waitForURL((u) => u.hash === "#equipo", { timeout: 8000 });
-        await estudio.waitForTimeout(2500);
-        const top = await estudio.$eval("#equipo", (e) => e.getBoundingClientRect().top);
-        assert.ok(top > -5 && top < 220, `${ancho} px: /estudio/ → /#equipo deja la sección a ${Math.round(top)} px`);
         // 404: iceberg sin superficie.
         const p404 = await h.abrir("no-existe-esta-pagina/", { ancho });
         const iceberg = await p404.evaluate((lima) => {
@@ -1511,11 +1504,14 @@ const comprobaciones = [
         assert.ok(r.ejemplo, `/${ruta}: #asistente sin «Ejemplo»`);
         assert.equal(r.plantillas, ruta.includes("rurales"), `/${ruta}: bloque de trabajos ${r.plantillas ? "sí" : "no"}`);
       }
-      // noindex en toda página.
+      // D-039: undertactics.com se indexa entero salvo la 404.
+      // El build de la comprobación es el local, o sea el indexable.
+      const SIN_INDEX = ["no-existe-esta-pagina/"];
       for (const ruta of ["", ...INTERIORES.map((i) => i.ruta), ...SECTORES]) {
         const page = await h.abrir(ruta, { ancho: 1440, js: false });
         const robots = await page.$eval('meta[name="robots"]', (m) => m.content).catch(() => "");
-        assert.ok(/noindex/.test(robots), `/${ruta}: sin noindex`);
+        const sin = SIN_INDEX.includes(ruta);
+        assert.equal(/noindex/.test(robots), sin, `/${ruta}: robots «${robots}», ${sin ? "debía ser noindex" : "debía indexarse"}`);
       }
     },
   },
@@ -1710,14 +1706,14 @@ const comprobaciones = [
         });
         assert.deepEqual(huecos, [], `${ancho} px: sin GSAP el conducto tiene huecos (y en px)`);
         // Navegar sin GSAP: la tapa de la transición no se queda puesta.
-        await page.locator('a[href$="/estudio/"]:visible').first().click();
-        await page.waitForURL(/\/estudio\/$/);
+        await page.locator('a[href$="/herramientas/"]:visible').first().click();
+        await page.waitForURL(/\/herramientas\/$/);
         await page.waitForTimeout(800);
         const tapada = await page.evaluate(() => {
           const t = document.querySelector('div[class~="z-[95]"] > div.bg-hondo');
           return !!t && getComputedStyle(t).visibility === "visible";
         });
-        assert.ok(!tapada, `${ancho} px: sin GSAP, al navegar a /estudio/ la tapa de la transición se queda puesta`);
+        assert.ok(!tapada, `${ancho} px: sin GSAP, al navegar a /herramientas/ la tapa de la transición se queda puesta`);
         assert.deepEqual(page.__errores ?? [], [], `${ancho} px: errores de página sin GSAP`);
         await page.context().close();
       }

@@ -12,7 +12,7 @@
  */
 
 export interface Pregunta {
-  /** "P1".."P36" — la clave con la que viaja a Supabase y al kit. */
+  /** "P1".."P36" — la clave con la que viaja en el correo y al kit. */
   id: string;
   etiqueta: string;
   /** Texto de apoyo bajo la etiqueta: el ejemplo del formulario original. */

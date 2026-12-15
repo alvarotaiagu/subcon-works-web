@@ -8,12 +8,13 @@ import { MovilMockup } from "@/components/ui/MovilMockup";
 import { WorkImage } from "@/components/ui/WorkImage";
 import { herramientas, type Herramienta } from "@/content/herramientas";
 import { site } from "@/content/site";
+import { robotsIndexable } from "@/lib/indexable";
 
 export const metadata: Metadata = {
   title: `Herramientas — ${site.nombre}`,
   description:
     "El software que hemos escrito para sostener cada servicio: la plataforma de tiendas, el informe de mejoras de tu web, la vigilancia diaria, la auditoría de la ficha de Google y los formularios de contacto.",
-  robots: { index: false, follow: false },
+  robots: robotsIndexable,
 };
 
 const [principal, ...resto] = herramientas;

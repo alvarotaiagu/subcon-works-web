@@ -28,8 +28,8 @@ test("§3.5 · Las cotas de la portada", async () => {
       { id: "soluciones", cota: "−2 · Soluciones en acción", shrp: 40 },
       { id: "proceso", cota: "−3 · El proceso", shrp: 55 },
       { id: "trabajos", cota: "−4 · Proyectos y demostraciones", shrp: 70 },
-      { id: "equipo", cota: "−5 · Quién está debajo", shrp: 82 },
-      { id: "faq", cota: "−6 · Dudas", shrp: 92 },
+      // «equipo» (−5 · Quién está debajo) oculta hasta tener las fotos reales.
+      { id: "faq", cota: "−5 · Dudas", shrp: 92 },
       { id: "contacto", cota: "Fondo · Contacto", shrp: 100 },
     ],
   );

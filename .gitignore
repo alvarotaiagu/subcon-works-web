@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# auditoría en IONOS: la contraseña del buzón y los contadores solo viven en el servidor
+public/auditoria/_privado/config.php
+public/auditoria/_privado/ritmo.json

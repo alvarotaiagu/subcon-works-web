@@ -9,55 +9,61 @@ Esta carpeta tiene el puente entre las dos cosas.
 ## El circuito completo
 
 ```
- el negocio rellena            Edge Function              tú, cuando quieras
- /auditoria/ en la web  ──POST──▶  solicitar-auditoria  ──▶  tabla de Supabase
-                                                                    │
-                                              node kit/traer-solicitudes.mjs --bajar
-                                                                    ▼
+ el negocio rellena          IONOS (mismo dominio)          buzón contacto@undertactics.com
+ /auditoria/ en la web  ──POST──▶  /auditoria/enviar.php  ──▶  aviso con <fecha>-<id>.json adjunto
+ (o el formulario corto)                  │                                  │
+                                          └──▶ acuse al cliente     guardas el adjunto
+                                                                             │
+                                               node kit/de-correo.mjs <el .json>
+                                                                             ▼
                                     KITS Claude/03-kit-auditoria-negocio/entrada/
-                                                                    │
+                                                                             │
                                                     «audita este formulario»
-                                                                    ▼
+                                                                             ▼
                                                        informe en workspace/
 ```
 
-La web no habla con el kit en ningún momento: deja la solicitud en una tabla y
-tú te la bajas cuando te pones. Así el kit sigue funcionando exactamente igual
-si el formulario llega por email, por WhatsApp o desde aquí.
+La web no guarda nada en el servidor ni habla con el kit: te manda la solicitud
+por correo y tú la pasas al kit cuando te pones.
+
+Hasta el 2026-11-18 iba a una Edge Function de Supabase. El plan gratuito pausaba
+el proyecto y el formulario se caía sin avisar, así que se cambió a PHP en el
+mismo hosting. `traer-solicitudes.mjs` queda solo para las solicitudes antiguas
+que hubiera en esa tabla.
 
 ## Cómo se usa
 
 ```bash
-# ver qué hay pendiente
-node kit/traer-solicitudes.mjs
+# un .json guardado del correo
+node kit/de-correo.mjs "C:/Users/alvar/Downloads/2026-11-18-a1b2c3d4.json"
 
-# escribirlo en la carpeta entrada/ del kit
-node kit/traer-solicitudes.mjs --bajar
-
-# ...y dejarlas marcadas como "en curso" para que no vuelvan a salir
-node kit/traer-solicitudes.mjs --bajar --marcar
+# varios a la vez, o a otra carpeta
+node kit/de-correo.mjs uno.json otro.json --destino "ruta/a/entrada"
 ```
 
-Otras opciones: `--todas` incluye también las ya marcadas, y
-`--destino "ruta/a/entrada"` escribe en otro sitio (por defecto va a
-`../../KITS Claude/03-kit-auditoria-negocio/entrada`).
+El aviso del formulario corto de la portada trae solo P2 y P35, marcadas con
+«(formulario corto de la portada)».
 
-## La clave
+## Montarlo en IONOS
 
-El script lee la tabla con la clave de servicio del proyecto, que **nunca se
-commitea**. Ponla en un `.env.local` en la raíz del repo (ya está en
-`.gitignore`):
+Todo vive en `public/auditoria/`, así que el build (`out/`) ya lo lleva:
 
-```
-SUPABASE_SERVICE_ROLE_KEY=eyJ...
-```
+| Fichero | Qué es |
+|---|---|
+| `enviar.php` | recibe el formulario y manda los dos correos |
+| `_privado/.htaccess` | impide abrir nada de `_privado/` desde el navegador |
+| `_privado/PHPMailer/` | PHPMailer 6.9.3 (LGPL), para enviar por SMTP |
+| `_privado/config.ejemplo.php` | plantilla de la configuración |
+| `_privado/config.php` | **no está en git**: lo creas tú en el servidor |
+| `_privado/ritmo.json` | lo crea `enviar.php`: contadores del límite de envíos |
 
-Se copia de Supabase → *Project Settings* → *API Keys* → `service_role`.
+La primera vez, en el servidor: copia `config.ejemplo.php` como `config.php` en
+la misma carpeta y pon la contraseña del buzón. Al subir un build nuevo, **no
+borres `config.php`**: no viene en `out/`.
 
-Sin esa clave no se puede leer nada: la tabla tiene RLS activo y **ninguna
-política**, así que la clave publicable que va en el navegador no sirve ni para
-leer ni para escribir. Lo único que puede escribir es la Edge Function, que usa
-la de servicio desde el servidor.
+Si el formulario da «Algo ha fallado de nuestra parte», mira el registro de
+errores de PHP en el panel de IONOS: `enviar.php` escribe ahí por qué no salió
+el correo (sin datos del cliente).
 
 ## Lo que se escribe en `entrada/`
 
@@ -72,7 +78,8 @@ Un `.md` por solicitud, llamado `<fecha>-<negocio>.md`, con:
 
 Es el mismo formato del ejemplo del kit
 (`ejemplos/negocio-de-practica/formulario-relleno.md`), así que la skill
-`auditoria-negocio` lo lee sin que haya que tocarle nada.
+`auditoria-negocio` lo lee sin que haya que tocarle nada. El formato está en
+`kit/formato.mjs`, compartido por los dos scripts.
 
 ## Qué pasa si cambias las preguntas
 
@@ -81,18 +88,17 @@ quitas una pregunta **deja los números que queden** y no renumeres. Hay que
 tocar los dos sitios a la vez:
 
 - `src/content/auditoria.ts` — lo que ve quien rellena;
-- `kit/traer-solicitudes.mjs` (la constante `BLOQUES`) — lo que se escribe en
-  `entrada/`.
+- `kit/formato.mjs` (la constante `BLOQUES`) — lo que se escribe en `entrada/`.
 
-La Edge Function acepta cualquier clave entre `P1` y `P36` y descarta el resto,
-así que no hace falta desplegarla de nuevo salvo que pases de 36 preguntas.
+`enviar.php` acepta cualquier clave entre `P1` y `P36` y descarta el resto, así
+que no hace falta tocarlo salvo que pases de 36 preguntas.
 
-## Infraestructura
+## Protección
 
-| Qué | Dónde |
+| Qué | Cómo |
 |---|---|
-| Proyecto Supabase | `subcon-works` (`gotsjhofrcdnyxdwowel`), región eu-west-3 (París) |
-| Tabla | `public.solicitudes_auditoria` — RLS activo, sin políticas |
-| Edge Function | `solicitar-auditoria`, `verify_jwt: false` |
-| Protección | origen permitido, campo trampa, validación de forma, 3 envíos por correo cada 10 min y 40 por hora en total |
-| Estados | `nueva` → `en_curso` → `entregada` (o `descartada`) |
+| Origen | solo acepta envíos desde `undertactics.com` y `www.` (`origenes` en `config.php`) |
+| Robots | campo trampa `nota_interna` (antes `direccion_fiscal`, que Chrome autorrellenaba): si viene relleno, el aviso llega con «[¿robot?]» en el asunto y no se manda acuse al cliente |
+| Forma | negocio, nombre, correo válido y consentimiento; respuestas de hasta 5000 caracteres |
+| Ritmo | 3 envíos por correo cada 10 min y 40 por hora en total; guarda la huella del correo y la hora, nada más |
+| Acuse | solo lleva el nombre de pila: no repite respuestas ni el nombre del negocio, para que no sirva para mandar texto ajeno a terceros |

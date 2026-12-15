@@ -10,6 +10,7 @@ import { trabajosPorSlug } from "@/content/trabajos";
 import { ProblemasSector } from "@/components/sectores/ProblemasSector";
 import { Fondo } from "@/components/sections/Fondo";
 import { sectores, sectorPorSlug } from "@/content/sectores";
+import { robotsIndexable } from "@/lib/indexable";
 
 // Export estático: solo existen los tres slugs de D-009. Cualquier otro es la
 // 404 de la web (spec §3.5, §6).
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: pagina.metadatos.title,
     description: pagina.metadatos.description,
-    robots: { index: false, follow: false },
+    robots: robotsIndexable,
   };
 }
 

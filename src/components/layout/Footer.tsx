@@ -68,11 +68,12 @@ export function Footer() {
                 Trabajos
               </Link>
             </li>
+            {/* Oculto hasta tener las fotos reales (2026-11-18): /estudio/ enseña siluetas.
             <li>
               <Link href="/estudio/" className="link-underline">
                 Quién hace esto
               </Link>
-            </li>
+            </li> */}
             <li>
               <Link href="/auditoria/" className="link-underline">
                 Auditoría gratuita
@@ -81,6 +82,11 @@ export function Footer() {
             <li>
               <Link href="/privacidad/" className="link-underline">
                 Privacidad
+              </Link>
+            </li>
+            <li>
+              <Link href="/aviso-legal/" className="link-underline">
+                Aviso legal
               </Link>
             </li>
           </ul>

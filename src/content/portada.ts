@@ -25,8 +25,11 @@ export const cortePortada: readonly EntradaCorte[] = [
   { id: "soluciones", cota: "−2 · Soluciones en acción", shrp: 40, fondo: "estrato" },
   { id: "proceso", cota: "−3 · El proceso", shrp: 55, fondo: "hondo" },
   { id: "trabajos", cota: "−4 · Proyectos y demostraciones", shrp: 70, fondo: "estrato" },
-  { id: "equipo", cota: "−5 · Quién está debajo", shrp: 82, fondo: "hondo" },
-  { id: "faq", cota: "−6 · Dudas", shrp: 92, fondo: "estrato" },
+  // «Quién está debajo» oculta hasta tener las fotos reales (2026-11-18): los retratos son
+  // siluetas. Para volver a ponerla: descomentar esta línea, devolver «Dudas» a −6 y
+  // descomentar <QuienEstudio /> en `src/app/page.tsx` y el enlace «Quién hace esto» del pie.
+  // { id: "equipo", cota: "−5 · Quién está debajo", shrp: 82, fondo: "hondo" },
+  { id: "faq", cota: "−5 · Dudas", shrp: 92, fondo: "estrato" },
   { id: "contacto", cota: "Fondo · Contacto", shrp: 100, fondo: "roca" },
 ];
 
