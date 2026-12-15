@@ -3,12 +3,13 @@ import { CabeceraInterior, nitidezInterior } from "@/components/ui/CabeceraInter
 import { TarjetaSector } from "@/components/sectores/TarjetaSector";
 import { sectores } from "@/content/sectores";
 import { site } from "@/content/site";
+import { robotsIndexable } from "@/lib/indexable";
 
 export const metadata: Metadata = {
   title: `Por sector — ${site.nombre}`,
   description:
     "Clínicas dentales, alojamientos rurales, y asesorías y despachos: lo que se puede automatizar en cada uno, con su diagnóstico rápido y un ejemplo del asistente.",
-  robots: { index: false, follow: false },
+  robots: robotsIndexable,
 };
 
 export default function SectoresPage() {

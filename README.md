@@ -1,7 +1,7 @@
 # subcon-works-web
 
 Web del estudio **Undertactics** (antes Subcon Works): diseño y desarrollo web, automatización y IA
-para negocios pequeños de Galicia.
+para pymes y autónomos, con sede en Extremadura.
 
 Next.js 16 con `output: "export"`, publicada como *project site* de GitHub Pages
 en `alvarotaiagu.github.io/subcon-works-web/`. Movimiento con GSAP + Lenis, sin
@@ -164,9 +164,12 @@ revelan tarde. Se revierte; C-20 se resolvió con la opción (c)
 
 ## Dos cosas que no se tocan
 
-**Nada se indexa.** `robots.ts` bloquea el rastreo entero y todas las páginas
-llevan `meta robots noindex`. Es la norma de la casa mientras no haya nada
-vendido.
+**undertactics.com se indexa (D-039); la copia de Pages no.** `NEXT_PUBLIC_INDEXABLE`
+lo fija `next.config.ts`: «1» en el build local (el que se sube a IONOS) y vacío en el
+de CI (`GITHUB_ACTIONS`). Con él, `robots.ts` permite el rastreo y apunta a
+`sitemap.xml`, y portada, `/sectores/`, las tres de sector, `/auditoria/` y
+`/herramientas/`, `/aviso-legal/` y `/privacidad/` llevan `index`; la 404 no. Sin él,
+todo vuelve a noindex y `robots.ts` bloquea. `/estudio/` está oculta (`src/app/_estudio`).
 
 **No hay clientes.** La web no presenta ningún caso de cliente porque todavía no
 los hay. Lo que se enseña son las **30 plantillas** del taller
@@ -204,13 +207,14 @@ Los iconos de `public/servicios/*.svg` se generan con
 la web: las mismas 36 preguntas con la misma numeración, en ocho pasos, con
 borrador guardado en el navegador y con la posibilidad de mandarlo a medias.
 
-Al enviarse va a una Edge Function de Supabase (`solicitar-auditoria`) que lo
-guarda en una tabla con RLS activo y sin políticas. Después,
-`node kit/traer-solicitudes.mjs --bajar` lo escribe en la carpeta `entrada/` del
-kit con el formato que este espera, y el informe se genera allí.
+Al enviarse va a `public/auditoria/enviar.php` (PHP en el hosting de IONOS), que
+manda el aviso a `contacto@undertactics.com` con la solicitud adjunta en `.json` y
+un acuse al cliente. No se guarda nada en el servidor. Después,
+`node kit/de-correo.mjs <el .json>` lo escribe en la carpeta `entrada/` del kit
+con el formato que este espera, y el informe se genera allí.
 
-El circuito completo, la clave que hace falta y qué pasa si cambias las
-preguntas están en [`kit/LEEME.md`](kit/LEEME.md).
+El circuito completo, cómo se monta en IONOS y qué pasa si cambias las preguntas
+están en [`kit/LEEME.md`](kit/LEEME.md).
 
 ## Pendiente antes de recibir una solicitud de verdad
 

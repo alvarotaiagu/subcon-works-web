@@ -5,6 +5,7 @@
  * importa es que cada pieza diga lo que es:
  *
  * - `encargo`: una web hecha para un negocio real, con su nombre y su dirección.
+ * - `propio`: la web de un negocio del propio titular (real, no de un cliente).
  * - `estudio`: un proyecto propio, sin cliente. Su negocio es inventado y la web lo dice.
  *
  * El orden es el de la lista y lo decide Álvaro, no el origen: hoy van primero los estudios
@@ -13,7 +14,7 @@
  * Sin imports, para que los tests de Node lo carguen tal cual.
  */
 
-export type TipoTrabajo = "encargo" | "estudio";
+export type TipoTrabajo = "encargo" | "propio" | "estudio";
 
 export interface Trabajo {
   /** Identificador estable. También lo usan las páginas de sector (`sectores.ts`). */
@@ -37,6 +38,7 @@ export interface Trabajo {
 
 export const etiquetaTipo: Record<TipoTrabajo, string> = {
   encargo: "Encargo",
+  propio: "Proyecto propio",
   estudio: "Estudio propio",
 };
 
@@ -111,7 +113,7 @@ export const trabajos: Trabajo[] = [
     negocio: "Pazo do Souto",
     ciudad: "Sísamo, Carballo",
     sector: "Hotel y celebraciones",
-    tipo: "encargo",
+    tipo: "propio",
     concepto: "«Sello y portón»: el logo se traza como un sello y la entrada es un portón que se abre.",
     movimiento:
       "Un sello que se dibuja y un portón en 3D que se abre y deja ver la finca del siglo XVII.",

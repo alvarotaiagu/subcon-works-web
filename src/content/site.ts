@@ -5,11 +5,22 @@ export const site = {
   // Descripción del hero y `description` de la portada (§3.13; P-04).
   descripcion:
     "Consultora tecnológica para pymes y autónomos: inteligencia artificial, automatización de procesos, software a medida y desarrollo web.",
-  email: "alvarot2601@gmail.com",
+  email: "contacto@undertactics.com",
   // Teléfono: no se publica ninguno hasta que haya una línea de estudio.
   // No se inventa: el contacto entra por correo y por el formulario.
   telefono: null,
-  ubicacion: "Carballo, A Coruña",
+  // Titular de Undertactics: persona física (empresario individual), no sociedad. Los tres
+  // datos van en el aviso legal y en la política de privacidad, y salen de aquí para que
+  // no se contradigan. Los que empiezan por «[PENDIENTE» se pintan resaltados (componente
+  // `DatoTitular`) y NO se inventan: al sustituirlos por el dato real, el resaltado
+  // desaparece solo.
+  titular: {
+    nombre: "Álvaro Taibo Aguza",
+    nif: "45969052X",
+    domicilio: "Calle Nueva, 3, 06260 Bienvenida (Badajoz)",
+  },
+  // Lo que enseña el pie: «Localidad, Extremadura».
+  ubicacion: "Bienvenida, Badajoz, Extremadura",
   zonaHoraria: "Europe/Madrid",
   nav: [
     { label: "Servicios", href: "/#servicios" },

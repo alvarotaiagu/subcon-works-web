@@ -1,26 +1,24 @@
 import type { Metadata } from "next";
 import { CabeceraInterior, nitidezInterior } from "@/components/ui/CabeceraInterior";
+import { DatoTitular } from "@/components/ui/DatoTitular";
 import { site } from "@/content/site";
+import { robotsIndexable } from "@/lib/indexable";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: `Privacidad — ${site.nombre}`,
   description: "Qué datos se recogen en el formulario de auditoría, para qué y durante cuánto.",
-  robots: { index: false, follow: false },
+  robots: robotsIndexable,
 };
 
 /**
  * Política de privacidad del formulario de auditoría.
  *
- * Los datos de identificación del responsable están como [PENDIENTE] a
- * propósito: no se inventa un nombre fiscal, un NIF ni un domicilio. Hay que
- * completarlos antes de que el formulario reciba una sola solicitud real.
+ * El responsable es el mismo titular que figura en el aviso legal: persona física
+ * (empresario individual) que opera bajo el nombre comercial Undertactics. Sus datos
+ * salen de `site.titular`; los que falten se ven como [PENDIENTE] y no se inventan.
+ * Hay que completarlos antes de que el formulario reciba una sola solicitud real.
  */
-const PENDIENTE = (
-  <span className="rounded bg-estrato px-1.5 py-0.5 font-mono text-[0.85em] text-superficie">
-    [PENDIENTE]
-  </span>
-);
-
 function Apartado({ titulo, children }: { titulo: string; children: React.ReactNode }) {
   return (
     <section className="border-t border-conducto py-10">
@@ -44,11 +42,21 @@ export default function PrivacidadPage() {
         <div className="max-w-3xl">
           <Apartado titulo="Quién responde">
             <p>
-              {site.nombre}, {PENDIENTE} (nombre fiscal y NIF), con domicilio en {PENDIENTE} (
-              {site.ubicacion}). Para cualquier cosa relacionada con esto:{" "}
+              El responsable del tratamiento es{" "}
+              <strong className="font-medium text-hueso">
+                <DatoTitular valor={site.titular.nombre} />
+              </strong>
+              , con NIF <DatoTitular valor={site.titular.nif} />, empresario individual que opera
+              bajo el nombre comercial {site.nombre}. Domicilio:{" "}
+              <DatoTitular valor={site.titular.domicilio} />. Para cualquier cosa relacionada con
+              esto:{" "}
               <a href={`mailto:${site.email}`} className="link-underline text-hueso">
                 {site.email}
               </a>
+              . Los mismos datos están en el{" "}
+              <Link href="/aviso-legal/" className="link-underline text-hueso">
+                aviso legal
+              </Link>
               .
             </p>
           </Apartado>
@@ -90,9 +98,11 @@ export default function PrivacidadPage() {
 
           <Apartado titulo="Dónde se guardan y quién los ve">
             <p>
-              En una base de datos de <strong className="font-medium text-hueso">Supabase</strong>{" "}
-              alojada en servidores de la Unión Europea (región de París). Solo se puede acceder a
-              ella con las claves del estudio: la web no puede leer lo que han mandado otros.
+              El formulario no guarda nada en la web: lo que mandas nos llega por correo al buzón
+              del estudio, en <strong className="font-medium text-hueso">IONOS</strong>, que también
+              aloja esta web en servidores de la Unión Europea. Solo lo leemos nosotros. Al enviarlo
+              te mandamos un único correo para confirmarte que ha llegado, sin repetir tus
+              respuestas.
             </p>
             <p>
               El informe se redacta con herramientas de IA de{" "}

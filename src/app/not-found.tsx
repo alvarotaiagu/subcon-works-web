@@ -5,8 +5,7 @@ import { Simbolo } from "@/components/ui/Logo";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  // Sin `robots` propio: el del layout ya es noindex y, declarándolo aquí,
-  // sustituiría al completo (se perderían nocache y googleBot).
+  robots: { index: false, follow: false },
   title: `Página no encontrada — ${site.nombre}`,
 };
 

@@ -8,7 +8,7 @@ import { site } from "@/content/site";
 import { enviarSolicitud } from "@/lib/auditoriaApi";
 
 /**
- * El formulario corto de la portada «consultora». Envía por la misma función de Supabase
+ * El formulario corto de la portada «consultora». Envía por el mismo `enviar.php`
  * que la auditoría (`enviarSolicitud`), sin tocar el backend: el nombre de la empresa va
  * a `negocio`, el tipo de negocio a `sector` y las dos respuestas libres a P2 («a qué os
  * dedicáis») y P35 («qué arreglarías»), con una marca al final para que el informe del
@@ -98,7 +98,7 @@ export function FormularioContacto() {
         P2: `${datos.tipo}${MARCA}`,
         P35: `${datos.mejorar.trim()}${MARCA}`,
       },
-      direccion_fiscal: trampa.current?.value ?? "",
+      nota_interna: trampa.current?.value ?? "",
     });
 
     if (res.ok) {
@@ -133,11 +133,11 @@ export function FormularioContacto() {
     <form className="contacto-form" onSubmit={enviar} noValidate>
       {/* Campo trampa: invisible y fuera del orden de tabulación; solo lo rellenan los robots. */}
       <div aria-hidden="true" className="absolute left-[-9999px] top-0 h-0 w-0 overflow-hidden">
-        <label htmlFor="contacto-direccion_fiscal">No rellenes este campo</label>
+        <label htmlFor="contacto-nota_interna">No rellenes este campo</label>
         <input
           ref={trampa}
-          id="contacto-direccion_fiscal"
-          name="direccion_fiscal"
+          id="contacto-nota_interna"
+          name="nota_interna"
           type="text"
           tabIndex={-1}
           autoComplete="off"
@@ -244,6 +244,10 @@ export function FormularioContacto() {
             Acepto que Undertactics use estos datos para contestarme, según la{" "}
             <Link href="/privacidad/" className="link-underline text-hueso">
               política de privacidad
+            </Link>{" "}
+            y el{" "}
+            <Link href="/aviso-legal/" className="link-underline text-hueso">
+              aviso legal
             </Link>
             .
           </span>

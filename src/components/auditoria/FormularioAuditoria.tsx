@@ -208,7 +208,7 @@ export function FormularioAuditoria() {
       contacto_telefono: contacto.contacto_telefono.trim() || undefined,
       consentimiento: true,
       respuestas: limpias,
-      direccion_fiscal: trampaRef.current?.value ?? "",
+      nota_interna: trampaRef.current?.value ?? "",
     });
 
     setEnviando(false);
@@ -263,11 +263,11 @@ export function FormularioAuditoria() {
           {/* Campo trampa. Invisible para quien mira la página y fuera del orden
               de tabulación; solo lo rellenan los rellenadores automáticos. */}
           <div aria-hidden="true" className="absolute left-[-9999px] top-0 h-0 w-0 overflow-hidden">
-            <label htmlFor="direccion_fiscal">No rellenes este campo</label>
+            <label htmlFor="nota_interna">No rellenes este campo</label>
             <input
               ref={trampaRef}
-              id="direccion_fiscal"
-              name="direccion_fiscal"
+              id="nota_interna"
+              name="nota_interna"
               type="text"
               tabIndex={-1}
               autoComplete="off"
@@ -514,6 +514,10 @@ function PasoContacto({
             . Más detalle en la{" "}
             <Link href="/privacidad/" className="link-underline text-hueso">
               política de privacidad
+            </Link>{" "}
+            y el{" "}
+            <Link href="/aviso-legal/" className="link-underline text-hueso">
+              aviso legal
             </Link>
             .
           </span>

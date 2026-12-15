@@ -28,7 +28,9 @@ export function Trabajos() {
               <p className="font-mono-label mb-2 text-xs text-superficie">Qué es cada cosa</p>
               <p className="text-sm text-apagado-abajo">
                 <strong className="font-medium text-hueso">Encargo</strong> es una web hecha para un
-                negocio real. <strong className="font-medium text-hueso">Estudio propio</strong> es un
+                negocio real. <strong className="font-medium text-hueso">Proyecto propio</strong> es la
+                web de un negocio real del propio titular.{" "}
+                <strong className="font-medium text-hueso">Estudio propio</strong> es un
                 proyecto nuestro, sin cliente: su negocio es inventado, con nombres, precios y textos de
                 ejemplo.
               </p>

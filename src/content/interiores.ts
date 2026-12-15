@@ -18,6 +18,7 @@ export const cotasInterior = {
   sectores: { cota: "−4 · Sectores", shrp: 95 },
   auditoria: { cota: "Fondo · Auditoría", shrp: 100 },
   privacidad: { cota: "Fondo · Privacidad", shrp: 100 },
+  avisoLegal: { cota: "Fondo · Aviso legal", shrp: 100 },
   error404: { cota: "Sin fondo · 404", shrp: 100 },
 } as const satisfies Record<string, CotaInterior>;
 

@@ -10,8 +10,8 @@ import { chromium } from "playwright";
 
 const argUrl = process.argv.indexOf("--url");
 const URL_BASE = argUrl > -1 ? process.argv[argUrl + 1] : "http://localhost:3100/";
-const ENDPOINT = "**/functions/v1/solicitar-auditoria";
-const SECCIONES = ["inicio", "problemas", "servicios", "soluciones", "proceso", "trabajos", "equipo", "faq", "contacto"];
+const ENDPOINT = "**/auditoria/enviar.php";
+const SECCIONES = ["inicio", "problemas", "servicios", "soluciones", "proceso", "trabajos", "faq", "contacto"];
 
 const resultados = [];
 async function prueba(nombre, fn) {
@@ -154,7 +154,7 @@ try {
       assert.equal(cuerpo.sector, "Clínica o salud");
       assert.equal(cuerpo.contacto_email, "prueba@example.com");
       assert.equal(cuerpo.consentimiento, true);
-      assert.equal(cuerpo.direccion_fiscal, "");
+      assert.equal(cuerpo.nota_interna, "");
       assert.match(cuerpo.respuestas.P35, /Las citas por teléfono\./);
       assert.match(cuerpo.respuestas.P2, /Clínica o salud/);
       await page.unroute(ENDPOINT);

@@ -11,7 +11,7 @@ Decisiones, pendientes y conflictos: [DECISIONES.md](DECISIONES.md).
 - **Nada falso.** No hay clientes todavía: se enseñan plantillas ficticias y se
   dice que lo son. Nunca webs de negocios reales que no lo hayan autorizado.
 - **Copy de capacidad, no de condiciones** («lo montamos», no «sin permanencia»).
-- **Noindex en todas las páginas** mientras el estudio no tenga dominio propio.
+- **Indexable desde que hay dominio propio** (D-039): undertactics.com se indexa; la copia de Pages y la 404 siguen en noindex. Titular único: nada de «somos Álvaro y Yanin» (D-039).
 - **La numeración P1–P36 de la auditoría no se toca** (el kit 03 la cita).
 - Export estático en GitHub Pages: nada que necesite servidor propio.
 
