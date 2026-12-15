@@ -66,7 +66,7 @@ export default function AvisoLegalPage() {
                 <DatoTitular valor={site.titular.domicilio} />
               </Fila>
               <Fila etiqueta="Correo">
-                <a href={`mailto:${site.email}`} className="link-underline">
+                <a href={`mailto:${site.email}`} className="link-underline inline-flex min-h-6 items-center">
                   {site.email}
                 </a>
               </Fila>

@@ -10,7 +10,12 @@
  *    clase, con lo que la cortina se va y vuelve el scroll, aunque el JS de la página
  *    no llegue a correr. `Cortina.tsx` lo anula al arrancar (`window.__cortinaSeguro`).
  * 3. `densidad-sobria`, si la URL lleva `revision=sobria` (§3.16: sin parpadeo).
- * 4. Nada más. Cada paso va en su `try`: un `sessionStorage` bloqueado no deja la
+ * 4. `--h1` en `<html>`: el 1 % del alto de la pantalla, en px y quieto. Las alturas de
+ *    pantalla de la web van en `calc(N * var(--h1))` y no en `svh`, que en el iPhone cambia
+ *    al esconder las barras y daba un tirón al revés. Se rehace solo al girar (cambia el
+ *    ancho) o, con ratón, al cambiar el alto de la ventana; con pantalla táctil, un cambio
+ *    solo de alto (las barras) no lo toca salvo que pase de 25 % del alto.
+ * 5. Nada más. Cada paso va en su `try`: un `sessionStorage` bloqueado no deja la
  *    cortina puesta.
  *
  * Sin imports, para que el layout (componente de servidor) y `Cortina.tsx` (de cliente)
@@ -47,6 +52,12 @@ export function scriptCabeza(base: string): string {
     `try{dispatchEvent(new Event(${partida}));dispatchEvent(new Event(${fuera}))}catch(e){}},${SEGURO_CORTINA_MS})}}`,
     '}catch(e){w.__cortinaDecidida=false;d.classList.remove("cortina-si")}',
     `try{if(${RE_REVISION_SOBRIA}.test(location.search))d.classList.add("densidad-sobria")}catch(e){}`,
+    // --h1: puesto antes de pintar; solo se rehace al girar o con un cambio grande de alto.
+    "try{var a=w.innerWidth,h=w.innerHeight,t=matchMedia(\"(pointer: coarse)\").matches;",
+    'd.style.setProperty("--h1",(h/100).toFixed(2)+"px");',
+    'w.addEventListener("resize",function(){var n=w.innerWidth,m=w.innerHeight;',
+    "if(n!==a||(t?Math.abs(m-h)>h*0.25:m!==h)){a=n;h=m;",
+    'd.style.setProperty("--h1",(m/100).toFixed(2)+"px")}})}catch(e){}',
     "})()",
   ].join("");
 }

@@ -15,6 +15,11 @@
 @import "../estilos/sobria.css";
 
 :root {
+  /* 1 % del alto de la pantalla. `scriptCabeza` lo pone en px y quieto antes de pintar
+     (y lo rehace al girar): `svh` cambia en el iPhone al esconder las barras y la
+     página daba un tirón al revés. Sin JS vale la unidad svh. Las alturas van en
+     calc(N * var(--h1)), nunca en svh (comprobar-codigo.mjs). */
+  --h1: 1svh;
   /* Color (spec 002 §3.1). Arriba, en claro, lo que ve el cliente; debajo, en
      oscuro, la instalación. La lima es la superficie: solo línea o texto sobre
      oscuro, nunca de fondo ni como texto sobre cal o tarjeta. */
@@ -131,6 +136,8 @@
 html {
   background: var(--hondo);
   color-scheme: dark;
+  /* Nada se sale por el lado en el móvil, sin crear un contenedor de scroll. */
+  overflow-x: clip;
 }
 
 body {

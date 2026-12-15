@@ -28,7 +28,7 @@ function Sostiene({ herramienta }: { herramienta: Herramienta }) {
       {herramienta.sostiene.map((s, i) => (
         <span key={s.nombre}>
           {i > 0 && <span aria-hidden="true"> · </span>}
-          <Link href={s.href} className="link-underline text-superficie">
+          <Link href={s.href} className="link-underline inline-flex min-h-6 items-center text-superficie">
             {s.nombre}
           </Link>
         </span>

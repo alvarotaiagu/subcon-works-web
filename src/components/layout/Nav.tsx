@@ -105,7 +105,7 @@ export function Nav() {
       )}
     >
       <div className="container-max flex h-16 items-center justify-between md:h-20">
-        <Link href="/" className="text-lg md:text-xl" aria-label={`${site.nombre}, inicio`}>
+        <Link href="/" className="inline-flex min-h-6 items-center text-lg md:text-xl" aria-label={`${site.nombre}, inicio`}>
           <Logo tono={tono} />
         </Link>
 

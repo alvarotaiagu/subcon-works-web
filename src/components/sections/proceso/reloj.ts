@@ -1,5 +1,5 @@
 /**
- * El reloj de «El bloque» (boceto A de `public/bocetos/proceso.html`, D-037): de un
+ * El reloj de «El bloque» (boceto A de `_ocultos/bocetos/proceso.html`, D-037): de un
  * progreso 0…1 del pin del proceso sale el estado de cada cosa de la escena. Lo leen
  * igual la escena en Three.js (`escena3d.ts`) y el plan B en SVG (`planb.ts`), así las
  * dos vistas van siempre al mismo punto.
