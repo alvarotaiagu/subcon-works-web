@@ -20,7 +20,7 @@ html.cortina-si {
   html.cortina-si .cortina {
     /* La altura de la superficie del hero (hero.css), hasta que Cortina.tsx la mide: así
        el corte entre los dos fondos no salta al medir. */
-    --cortina-nivel: var(--hero-nivel-movil, 50svh);
+    --cortina-nivel: var(--hero-nivel-movil, calc(50 * var(--h1)));
     display: block;
     position: fixed;
     inset: 0;
@@ -32,7 +32,7 @@ html.cortina-si {
   }
   @media (min-width: 768px) {
     html.cortina-si .cortina {
-      --cortina-nivel: max(calc(clamp(700px, 100svh, 900px) / 2), 21.875rem);
+      --cortina-nivel: max(calc(clamp(700px, calc(100 * var(--h1)), 900px) / 2), 21.875rem);
     }
   }
 

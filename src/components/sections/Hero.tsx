@@ -375,7 +375,7 @@ export function Hero() {
   }, []);
 
   // La superficie y el scroll (§3.6). El alto y la posición del hero se miden con
-  // `ResizeObserver` (el hero va en `svh`: la barra del navegador no lo cambia); en cada
+  // `ResizeObserver` (el hero va en `--h1`: la barra del navegador no lo cambia); en cada
   // scroll solo se lee `scrollY`. Durante el arrastre manda el tirador (§6).
   useEffect(() => {
     const hero = heroRef.current;

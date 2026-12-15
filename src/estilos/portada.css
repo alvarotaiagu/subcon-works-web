@@ -4,9 +4,9 @@
 /* El rebote de iOS por arriba enseña cal (§3.1, PD-8): el <body> de la portada lleva un
    degradado cal→hondo a la altura de la superficie. Sin clase, para que valga también al
    llegar sin recargar. `--rebote-nivel` es la altura de la superficie en escritorio
-   (50 % de clamp(700px, 100svh, 900px)); el hero la cambia en móvil si su nivel es otro. */
+   (50 % de clamp(700px, calc(100 * var(--h1)), 900px)); el hero la cambia en móvil si su nivel es otro. */
 body:has([data-hero]) {
-  --rebote-nivel: clamp(350px, 50svh, 450px);
+  --rebote-nivel: clamp(350px, calc(50 * var(--h1)), 450px);
   background: linear-gradient(
     to bottom,
     var(--cal) 0,

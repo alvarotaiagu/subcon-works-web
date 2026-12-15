@@ -3,8 +3,8 @@
 
    La rejilla manda en la composición, y `--nivel` en la altura de la superficie:
    - móvil (< 768 px): nivel fijo en px; el hero crece si el contenido no cabe
-     (alto `max(100svh, contenido)`, §3.6);
-   - desde 768 px: alto clamp(700px, 100svh, 900px) y nivel a la mitad del clamp. Si lo
+     (alto `max(calc(100 * var(--h1)), contenido)`, §3.6);
+   - desde 768 px: alto clamp(700px, calc(100 * var(--h1)), 900px) y nivel a la mitad del clamp. Si lo
      de debajo no cabe en esa mitad (pantallas de menos de unos 830 px de alto, y de 768
      a 1023 px de ancho, que va apilado), el hero crece y no recorta (D-030). Hasta 1023 px
      todo va apilado (los cuatro objetos no caben al lado del titular); desde 1024 px,
@@ -41,7 +41,7 @@
     isolation: isolate;
     display: flex;
     flex-direction: column;
-    min-height: 100svh;
+    min-height: calc(100 * var(--h1));
     background: var(--hondo);
     /* Solo en horizontal: las paradas del último pozo pueden asomar al margen y nada
        debe ensanchar la página. `clip`, no `hidden`: no crea un contenedor de scroll. */
@@ -50,10 +50,10 @@
 
   @media (min-width: 768px) {
     .hero {
-      --nivel: max(calc(clamp(700px, 100svh, 900px) / 2), 21.875rem);
+      --nivel: max(calc(clamp(700px, calc(100 * var(--h1)), 900px) / 2), 21.875rem);
       --obj-alto: max(190px, 11.875rem);
       --pozo-alto: 236px;
-      min-height: clamp(700px, 100svh, 900px);
+      min-height: clamp(700px, calc(100 * var(--h1)), 900px);
     }
   }
 

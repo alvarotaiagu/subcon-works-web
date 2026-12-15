@@ -502,7 +502,7 @@ function PasoContacto({
             type="checkbox"
             checked={contacto.consentimiento}
             onChange={(e) => setContacto((c) => ({ ...c, consentimiento: e.target.checked }))}
-            className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-[var(--hueso)]"
+            className="h-6 w-6 shrink-0 cursor-pointer accent-[var(--hueso)]"
             aria-describedby={fallos.consentimiento ? "error-consentimiento" : undefined}
           />
           <span className="text-sm text-apagado-abajo">

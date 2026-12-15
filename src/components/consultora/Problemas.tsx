@@ -30,7 +30,7 @@ export function Problemas() {
 
         <div className="problemas-cierre">
           <p>{problemas.cierre}</p>
-          <Link href="#servicios" className="link-underline font-mono-label text-xs text-superficie">
+          <Link href="#servicios" className="link-underline inline-flex min-h-6 items-center font-mono-label text-xs text-superficie">
             Ver cómo <Glifo nombre="derecha" />
           </Link>
         </div>

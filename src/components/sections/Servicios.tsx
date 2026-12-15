@@ -110,7 +110,7 @@ export function Servicios({ contenido = contenidoPortada }: { contenido?: Conten
               {servicio.enlace && (
                 <Link
                   href={servicio.enlace.href}
-                  className="link-underline font-mono-label servicio-pozo-enlace"
+                  className="link-underline inline-flex min-h-6 items-center font-mono-label servicio-pozo-enlace"
                 >
                   {servicio.enlace.label}
                   <Glifo nombre="derecha" />

@@ -54,7 +54,7 @@ export function Footer() {
           <p className="font-mono-label mb-4 text-xs">Contacto</p>
           <ul className="space-y-2 text-apagado-abajo">
             <li>
-              <a href={`mailto:${site.email}`} className="link-underline">
+              <a href={`mailto:${site.email}`} className="link-underline inline-flex min-h-6 items-center">
                 {site.email}
               </a>
             </li>
@@ -64,28 +64,28 @@ export function Footer() {
           <p className="font-mono-label mb-4 mt-8 text-xs">Secciones</p>
           <ul className="space-y-2 text-apagado-abajo">
             <li>
-              <Link href="/#trabajos" className="link-underline">
+              <Link href="/#trabajos" className="link-underline inline-flex min-h-6 items-center">
                 Trabajos
               </Link>
             </li>
             {/* Oculto hasta tener las fotos reales (2026-11-18): /estudio/ enseña siluetas.
             <li>
-              <Link href="/estudio/" className="link-underline">
+              <Link href="/estudio/" className="link-underline inline-flex min-h-6 items-center">
                 Quién hace esto
               </Link>
             </li> */}
             <li>
-              <Link href="/auditoria/" className="link-underline">
+              <Link href="/auditoria/" className="link-underline inline-flex min-h-6 items-center">
                 Auditoría gratuita
               </Link>
             </li>
             <li>
-              <Link href="/privacidad/" className="link-underline">
+              <Link href="/privacidad/" className="link-underline inline-flex min-h-6 items-center">
                 Privacidad
               </Link>
             </li>
             <li>
-              <Link href="/aviso-legal/" className="link-underline">
+              <Link href="/aviso-legal/" className="link-underline inline-flex min-h-6 items-center">
                 Aviso legal
               </Link>
             </li>
@@ -101,7 +101,7 @@ export function Footer() {
             <ul className="mt-6 space-y-2 text-apagado-abajo">
               {site.redes.map((red) => (
                 <li key={red.label}>
-                  <a href={red.href} className="link-underline">
+                  <a href={red.href} className="link-underline inline-flex min-h-6 items-center">
                     {red.label}
                   </a>
                 </li>

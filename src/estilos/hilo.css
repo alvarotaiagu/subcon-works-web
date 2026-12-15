@@ -43,13 +43,13 @@
     stroke: var(--superficie);
   }
 
-  /* El 66 % del alto de la pantalla, en svh: la cabeza del conducto. */
+  /* El 66 % del alto de la pantalla, en --h1: la cabeza del conducto. */
   .hilo-sonda {
     position: absolute;
     top: 0;
     left: 0;
     width: 0;
-    height: 66svh;
+    height: calc(66 * var(--h1));
     visibility: hidden;
     pointer-events: none;
   }

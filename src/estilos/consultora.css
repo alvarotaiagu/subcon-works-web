@@ -7,7 +7,7 @@
   .hero-lema {
     display: inline-block;
     margin-left: 0.75rem;
-    font-size: 0.7rem;
+    font-size: 0.75rem; /* 12 px: por debajo no se lee bien en el móvil */
     vertical-align: middle;
   }
   .hero-bajo-mov {
@@ -15,7 +15,7 @@
   }
   .hero-especialidades {
     margin: 0;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
   }
 
   /* ─── 0 · Problemas ─────────────────────────────────────────────────────── */
@@ -713,9 +713,9 @@
   }
   .contacto-consentimiento input {
     flex: none;
-    width: 1.1rem;
-    height: 1.1rem;
-    margin-top: 0.25rem;
+    width: 1.5rem; /* 24 px: zona táctil mínima (WCAG 2.5.8) */
+    height: 1.5rem;
+    margin-top: 0;
     accent-color: var(--superficie);
   }
   .contacto-envio {

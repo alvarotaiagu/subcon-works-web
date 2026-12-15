@@ -77,7 +77,7 @@ function trazo(x: number, y: number) {
  * «Empezar la auditoría» del Fondo (`[data-hilo-fin]`): baja en vertical por el canal
  * (a la mitad del gutter desde 640 px, a 8 px del borde por debajo) y entra en
  * horizontal a la cota de cada sección (`[data-hilo]`). En reposo, `--conducto`; lo
- * recorrido, `--superficie`. La cabeza va al 66 % del alto de la pantalla (`66svh`) y
+ * recorrido, `--superficie`. La cabeza va al 66 % del alto de la pantalla (`66 * var(--h1)`) y
  * cada cota que pasa lleva `es-alcanzada`.
  *
  * - **Sin bucle propio**: se pinta en el evento de scroll (Lenis mueve el scroll de
@@ -511,7 +511,7 @@ export function Hilo() {
   return (
     <>
       <svg ref={svgRef} className="hilo" aria-hidden="true" focusable="false" />
-      {/* El 66 % del alto de la pantalla, en `svh` (la barra del navegador no lo cambia). */}
+      {/* El 66 % del alto de la pantalla, en `--h1` (px quietos: la barra del navegador no lo cambia). */}
       <div ref={sondaRef} className="hilo-sonda" aria-hidden="true" />
     </>
   );

@@ -23,10 +23,10 @@
   .proceso.es-con-escena .proceso-tabla-caja {
     display: none;
   }
-  /* Lo anclado: una pantalla entera. `svh`, nunca el alto de la ventana en JS. */
+  /* Lo anclado: una pantalla entera, en --h1 (px quietos), no en svh ni en el alto de la ventana en JS. */
   .proceso.es-con-escena .proceso-escena {
     display: block;
-    height: 100svh;
+    height: calc(100 * var(--h1));
     background: var(--hondo);
   }
 
@@ -38,7 +38,7 @@
     --alto-cabecera: calc(4rem + 1px);
     height: 100%;
     display: grid;
-    grid-template-rows: minmax(0, calc(var(--alto-cabecera) + 44svh)) minmax(0, 1fr);
+    grid-template-rows: minmax(0, calc(var(--alto-cabecera) + 44 * var(--h1))) minmax(0, 1fr);
   }
   .proceso-texto {
     order: 1;
@@ -218,10 +218,10 @@
      para que el paso quepa bajo la cabecera. */
   @media (min-width: 768px) {
     .proceso-paso-num {
-      font-size: min(var(--paso-tam), 20svh);
+      font-size: min(var(--paso-tam), calc(20 * var(--h1)));
     }
     .proceso-paso-titulo {
-      font-size: min(clamp(1.6rem, 3.6vw, 3rem), 7.5svh);
+      font-size: min(clamp(1.6rem, 3.6vw, 3rem), calc(7.5 * var(--h1)));
     }
   }
   .proceso-paso-texto {
